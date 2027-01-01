@@ -32,7 +32,11 @@ Use only parameters supported by the current OMP tool schema. `task` returns IDs
 
 ## Models
 
-Read `~/.agents/pstack-models.md` at task start if it exists. Its role settings are preferences, not OMP configuration. The `task` interface above has no per-entry `model` or `effort` field. Use the available role configuration and report any mismatch. Do not claim parent-model inheritance or a multi-model review unless you can verify which models ran.
+Follow the user's explicit model and reasoning choices first. If `~/.agents/pstack-models.md` exists, treat its role settings as preferences. No configuration change is required.
+
+When needed, run `omp models --json` and check each candidate's `selector` and any `thinking` levels in `models`. A request for `high` means exactly `high`, not the highest level. `provider` identifies the access service, not necessarily the model vendor or family. The catalog does not rank models, grant permission, or guarantee worker access. Neither version nor context window tells you which model is strongest.
+
+Where authorized, use the current `task` schema, existing roles, or user-designated model routes. Do not assume each entry accepts `model` or `effort`. Verify the model and reasoning level each worker actually used. Report mismatches or unknowns. Never silently substitute the parent model or claim a multi-vendor review without verifying distinct vendors.
 
 ## Transcripts
 
