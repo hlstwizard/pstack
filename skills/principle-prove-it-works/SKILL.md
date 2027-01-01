@@ -8,4 +8,8 @@ disable-model-invocation: true
 
 Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
 
+Where requirements interact, exercise the riskiest combinations through the real interface. For example, leave an option at its default, hit a boundary, and check which error reaches the caller if the fallback fails. Mock the failing dependency if needed, not the code that selects the fallback.
+
+For each key requirement, show the observed result or say what you couldn't verify and why.
+
 Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and commit it only when the trail must be auditable later.
